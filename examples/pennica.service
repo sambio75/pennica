@@ -1,0 +1,17 @@
+# /etc/systemd/system/pennica.service
+[Unit]
+Description=Pennica, on-demand gate for a local LLM
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Environment=PENNICA_LISTEN=127.0.0.1:8060 PENNICA_UPSTREAM=127.0.0.1:8061
+Environment=PENNICA_MODEL=my-model PENNICA_IDLE=600
+Environment="PENNICA_START=systemctl start llm-engine"
+Environment="PENNICA_STOP=systemctl stop llm-engine"
+Environment="PENNICA_STATUS=systemctl is-active -q llm-engine"
+ExecStart=/usr/bin/python3 -I /opt/pennica/pennica.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

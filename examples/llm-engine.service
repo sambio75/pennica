@@ -1,0 +1,9 @@
+# /etc/systemd/system/llm-engine.service
+# Do not enable it: Pennica starts and stops it. Put your own engine command in ExecStart;
+# it must listen on the address set in PENNICA_UPSTREAM.
+[Unit]
+Description=LLM engine managed by Pennica
+
+[Service]
+ExecStart=/usr/local/bin/llama-server --host 127.0.0.1 --port 8061 -m /models/my-model.gguf
+Restart=no

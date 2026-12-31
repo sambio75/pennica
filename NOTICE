@@ -1,0 +1,7 @@
+Pennica
+Copyright 2026 DigitalMint
+
+This project contains no model weights and no engine code. It works with, and gives credit to:
+- Radiance, by Deadcode and contributors (Apache-2.0)
+- B-Line, by nxtlvltech
+- Qwen4, by the Qwen team (Apache-2.0)

@@ -1,0 +1,14 @@
+# Qwen4-35B-A3B IQ4R-V4 on one 32 GB R9700. Tested with Radiance 2.13.0.
+server: {host: 127.0.0.1, port: 8061}
+memory: {gpu-headroom-mib: 768}
+models:
+  qwen4-35b-a3b-iq4r:
+    model: /models/qwen4-35b-a3b-iq4r-v4.rad
+    tp: 1
+    kv-cache-dtype: i8
+    max-num-seqs: 8
+    max-model-len: 196608
+    num-speculative-tokens: 2
+    prefix-cache-mib: 2048
+    checkpoint-slots: 32
+    chat-template-kwargs: {enable_thinking: false}
